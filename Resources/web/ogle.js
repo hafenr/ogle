@@ -28,7 +28,7 @@ window.ogle = (() => {
   // Messages to the app (outline, current section, clipboard, open requests).
   const native = (message) => window.webkit?.messageHandlers?.ogle?.postMessage(message);
 
-  // Rendered diagrams by theme, occurrence and source, so unchanged diagrams are reused
+  // Rendered diagrams by colors, occurrence and source, so unchanged diagrams are reused
   // as-is on reload and keep the layout stable.
   let diagramCache = new Map();
   let diagramCount = 0;
@@ -37,37 +37,134 @@ window.ogle = (() => {
   let last = null;
   let currentSection;
 
+  // MARK: Theme
+
+  // The theme's stylesheet goes over GitHub's; none shows GitHub's look. Its colors are
+  // custom properties of .markdown-body (see README.md), which diagrams and the app read
+  // from the page once it applies.
+  const themeLink = document.getElementById("theme");
+  let themeLoads = 0;
+  let theme = Promise.resolve();
+
+  // A probe for the theme's custom properties, which only .markdown-body has.
+  const probe = document.createElement("div");
+  probe.className = "markdown-body";
+  probe.hidden = true;
+  document.body.append(probe);
+  const pixel = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
+
+  // Any CSS color, var() included, as [r, g, b, a] in sRGB, 0–255.
+  function rgba(value) {
+    probe.style.color = value;
+    const color = computedRGBA(getComputedStyle(probe).color);
+    probe.style.removeProperty("color");
+    return color;
+  }
+
+  // A computed color, without var(), as [r, g, b, a].
+  function computedRGBA(color) {
+    pixel.clearRect(0, 0, 1, 1);
+    pixel.fillStyle = color;
+    pixel.fillRect(0, 0, 1, 1);
+    return [...pixel.getImageData(0, 0, 1, 1).data];
+  }
+
+  // WCAG's contrast ratio of two opaque colors, from 1 to 21.
+  function contrast(a, b) {
+    const luminance = (color) => {
+      const [r, g, b] = color.slice(0, 3).map((c) => {
+        const s = c / 255;
+        return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (light + 0.05) / (dark + 0.05);
+  }
+
+  // A color as Mermaid reads it.
+  function cssColor(value) {
+    const [r, g, b, a] = rgba(value);
+    return a === 255 ? `#${[r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("")}` : `rgba(${r}, ${g}, ${b}, ${a / 255})`;
+  }
+
   // Diagrams follow the page: neutral outlines in the document's colors instead of
   // Mermaid's default lavender.
   const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
-  const MERMAID_THEMES = {
-    light: {
-      fontFamily: FONT, background: "#ffffff", textColor: "#1f2328",
-      primaryColor: "#ffffff", primaryTextColor: "#1f2328", primaryBorderColor: "#23262b",
-      secondaryColor: "#f3f3ee", secondaryTextColor: "#1f2328", secondaryBorderColor: "#59636e",
-      tertiaryColor: "#fafaf7", tertiaryTextColor: "#1f2328", tertiaryBorderColor: "#d1d9e0",
-      lineColor: "#59636e", noteBkgColor: "#f1fbd6", noteTextColor: "#1f2328", noteBorderColor: "#8fb22a",
-      clusterBkg: "#f6f8fa", clusterBorder: "#d1d9e0", edgeLabelBackground: "#ffffff",
-    },
-    dark: {
-      darkMode: true, fontFamily: FONT, background: "#0d1117", textColor: "#e6edf3",
-      primaryColor: "#161b22", primaryTextColor: "#e6edf3", primaryBorderColor: "#c9d1d9",
-      secondaryColor: "#21262d", secondaryTextColor: "#e6edf3", secondaryBorderColor: "#8b949e",
-      tertiaryColor: "#0d1117", tertiaryTextColor: "#e6edf3", tertiaryBorderColor: "#3d444d",
-      lineColor: "#8b949e", noteBkgColor: "#2a3214", noteTextColor: "#e6edf3", noteBorderColor: "#c6f05a",
-      clusterBkg: "#151b23", clusterBorder: "#3d444d", edgeLabelBackground: "#0d1117",
-    },
-  };
-  const mermaidTheme = () => (darkMode.matches ? "dark" : "light");
-  const configureMermaid = () =>
+  let diagramColors = "";
+  function configureMermaid() {
+    const color = (name) => cssColor(`var(${name})`);
+    const background = color("--bgColor-default");
+    const raised = color("--bgColor-muted");
+    const text = color("--fgColor-default");
+    const muted = color("--fgColor-muted");
+    const border = color("--borderColor-default");
+    const themeVariables = {
+      darkMode: darkMode.matches, fontFamily: FONT, background, textColor: text,
+      // Nodes are raised a little from a dark page, rather than holes in it.
+      primaryColor: darkMode.matches ? raised : background, primaryTextColor: text, primaryBorderColor: text,
+      secondaryColor: raised, secondaryTextColor: text, secondaryBorderColor: muted,
+      tertiaryColor: background, tertiaryTextColor: text, tertiaryBorderColor: border,
+      lineColor: muted, noteBkgColor: color("--diagram-note-bg"), noteTextColor: text,
+      noteBorderColor: color("--diagram-note-border"), clusterBkg: raised, clusterBorder: border,
+      edgeLabelBackground: background,
+    };
+    diagramColors = JSON.stringify(themeVariables);
     mermaid.initialize({
       startOnLoad: false, securityLevel: "strict", suppressErrorRendering: true,
-      theme: "base", themeVariables: MERMAID_THEMES[mermaidTheme()],
+      theme: "base", themeVariables,
       themeCSS: ".node rect, .node circle, .node ellipse, .node polygon, .node path { filter: none !important; }",
     });
-  configureMermaid();
-  darkMode.addEventListener("change", () => {
+  }
+
+  // Applies the theme's colors outside the document: to the page around it, to diagrams, and
+  // to the app, which takes the page's background for the status bar, and the theme's
+  // appearance, if it has only one (`color-scheme: dark` on :root), for the window.
+  function applyThemeColors() {
     configureMermaid();
+    const background = rgba(getComputedStyle(content).backgroundColor);
+    document.documentElement.style.setProperty("--page-bg", `rgb(${background.slice(0, 3).join(" ")})`);
+    const schemes = getComputedStyle(document.documentElement).colorScheme.split(" ");
+    const light = schemes.includes("light");
+    const dark = schemes.includes("dark");
+    native({ type: "theme", appearance: light === dark ? null : dark ? "dark" : "light", background: background.slice(0, 3) });
+  }
+
+  // Shows the theme whose stylesheet is at `href`, or GitHub's look for null. A document
+  // being rendered waits for the stylesheet.
+  let finishLoading = () => {};
+  async function setTheme(href) {
+    const rendered = last;
+    // What waits for a theme still loading goes on; this one re-renders it once loaded.
+    finishLoading();
+    theme = new Promise((resolve, reject) => {
+      finishLoading = resolve;
+      if (!href) {
+        themeLink.removeAttribute("href");
+        resolve();
+        return;
+      }
+      themeLink.onload = () => resolve();
+      themeLink.onerror = () => {
+        // WebKit would keep the previous theme's stylesheet.
+        themeLink.removeAttribute("href");
+        reject(new Error(`Could not load the theme at ${href}`));
+      };
+      // A new URL each time, so that choosing a theme again shows the file's changes.
+      themeLink.href = `${href}?${++themeLoads}`;
+    });
+    try {
+      await theme;
+    } finally {
+      // What the page shows, the theme or, if it failed to load, GitHub's look.
+      applyThemeColors();
+      if (rendered && last === rendered) await render(last.html, last.baseURL, true, { quiet: true });
+    }
+  }
+
+  applyThemeColors();
+  darkMode.addEventListener("change", () => {
+    applyThemeColors();
     if (last) render(last.html, last.baseURL, true, { quiet: true });
   });
 
@@ -92,6 +189,9 @@ window.ogle = (() => {
     const current = ++generation;
     last = { html, baseURL: documentBaseURL };
     baseURL = documentBaseURL;
+    // A theme that fails to load leaves GitHub's look; setTheme reports the failure.
+    await theme.catch(() => {});
+    if (current !== generation) return;
     const container = document.createElement("div");
     container.append(DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true }));
     addHeadingAnchors(container);
@@ -735,7 +835,7 @@ window.ogle = (() => {
       const source = code.textContent;
       const occurrence = occurrences.get(source) ?? 0;
       occurrences.set(source, occurrence + 1);
-      const key = `${mermaidTheme()}\n${occurrence}\n${source}`;
+      const key = `${diagramColors}\n${occurrence}\n${source}`;
       let diagram = diagramCache.get(key);
       if (!diagram) {
         diagram = await renderDiagram(source);
@@ -761,6 +861,7 @@ window.ogle = (() => {
         button("toggle-source", "Show source", CODE_ICON),
         button("expand", "Open full window", EXPAND_ICON),
       ].join("")}</div><div class="mermaid-diagram">${svg}</div>`;
+      fixLabelContrast(element);
       const pre = document.createElement("pre");
       pre.className = "mermaid-source";
       pre.hidden = true;
@@ -773,6 +874,35 @@ window.ogle = (() => {
       showDiagramError(element, source, error);
     }
     return element;
+  }
+
+  // Labels read on the fills that authors give nodes and subgraphs (style, classDef), which the
+  // theme's text color may not: a dark theme's light text on a light fill. A label that reads
+  // poorly (under WCAG's 4.5:1) takes the theme's text or background color, whichever reads
+  // better on the fill.
+  function fixLabelContrast(figure) {
+    const page = rgba("var(--bgColor-default)");
+    const candidates = [rgba("var(--fgColor-default)"), page];
+    // Computed styles need the figure in the document, where the rules in its SVG apply.
+    probe.append(figure);
+    for (const node of figure.querySelectorAll(".node, .cluster")) {
+      const shape = [...node.querySelectorAll("rect, polygon, path, circle, ellipse")]
+        .find((element) => !element.closest(".label, .cluster-label"));
+      const fillValue = shape && getComputedStyle(shape).fill;
+      if (!fillValue?.startsWith("rgb")) continue;
+      // A translucent fill shows the page through it.
+      const [r, g, b, a] = computedRGBA(fillValue);
+      const fill = [r, g, b].map((c, i) => (c * a + page[i] * (255 - a)) / 255);
+      const labels = [...node.querySelectorAll("foreignObject *, text, tspan")].filter((element) =>
+        [...element.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.data.trim()));
+      for (const label of labels) {
+        const property = label instanceof SVGElement ? "fill" : "color";
+        if (contrast(computedRGBA(getComputedStyle(label)[property]), fill) >= 4.5) continue;
+        const best = candidates.reduce((x, y) => (contrast(y, fill) > contrast(x, fill) ? y : x));
+        label.style.setProperty(property, `rgb(${best.slice(0, 3).join(" ")})`, "important");
+      }
+    }
+    figure.remove();
   }
 
   function showDiagramError(element, source, error) {
@@ -1071,5 +1201,5 @@ window.ogle = (() => {
     return Math.round(line * 1000) / 1000;
   }
 
-  return { render, showWelcome, scrollToHeading, followSourceLine, sourceLineAtTop, find, findNext, clearFind, showUnsavedNotice, setCursorLine, setRecentFiles, focusOpenQuickly, zoomLightbox };
+  return { render, setTheme, showWelcome, scrollToHeading, followSourceLine, sourceLineAtTop, find, findNext, clearFind, showUnsavedNotice, setCursorLine, setRecentFiles, focusOpenQuickly, zoomLightbox };
 })();

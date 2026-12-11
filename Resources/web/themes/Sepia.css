@@ -1,0 +1,82 @@
+/* Sepia: warm paper and a book face for long reads, by Ogle. Dark mode reads by lamplight. */
+
+.markdown-body {
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--yellow) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--red) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--blue);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--yellow);
+  --fgColor-danger: var(--red);
+  --fgColor-done: var(--purple);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--blue);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--yellow);
+  --borderColor-danger-emphasis: var(--red);
+  --borderColor-done-emphasis: var(--purple);
+  --color-prettylights-syntax-comment: var(--comment);
+  --color-prettylights-syntax-keyword: var(--red);
+  --color-prettylights-syntax-entity: var(--blue);
+  --color-prettylights-syntax-constant: var(--cyan);
+  --color-prettylights-syntax-string: var(--green);
+  --color-prettylights-syntax-variable: var(--orange);
+  --color-prettylights-syntax-entity-tag: var(--red);
+  --color-prettylights-syntax-markup-heading: var(--orange);
+  --color-prettylights-syntax-markup-list: var(--orange);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--red);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--red) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--yellow) 15%, var(--bg));
+  --diagram-note-border: var(--yellow);
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body {
+    --bg: #f8f1e3;
+    --bg-alt: #efe5d0;
+    --fg: #4f321c;
+    --fg-dim: #7d6650;
+    --comment: #9a8468;
+    --border: #e0d3b8;
+    --red: #a33b2a;
+    --orange: #a8541a;
+    --yellow: #8a6a10;
+    --green: #5f6b20;
+    --cyan: #2f6f6a;
+    --blue: #2c5d8f;
+    --purple: #7a4a85;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body {
+    --bg: #262019;
+    --bg-alt: #2f281f;
+    --fg: #e3d6bf;
+    --fg-dim: #b0a088;
+    --comment: #8f806a;
+    --border: #43392c;
+    --red: #e0806a;
+    --orange: #e09a5c;
+    --yellow: #d9b860;
+    --green: #b0bf73;
+    --cyan: #7fbfb3;
+    --blue: #8fb3d9;
+    --purple: #c4a0cc;
+  }
+}
+
+.markdown-body {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 17px;
+  line-height: 1.6;
+}

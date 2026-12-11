@@ -1,0 +1,76 @@
+/* Dracula, by Zeno Rocha (draculatheme.com/spec): Alucard in light mode, Dracula in dark mode. */
+
+.markdown-body {
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--orange) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--red) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--cyan);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--orange);
+  --fgColor-danger: var(--red);
+  --fgColor-done: var(--purple);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--cyan);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--orange);
+  --borderColor-danger-emphasis: var(--red);
+  --borderColor-done-emphasis: var(--purple);
+  --color-prettylights-syntax-comment: var(--comment);
+  --color-prettylights-syntax-keyword: var(--pink);
+  --color-prettylights-syntax-entity: var(--green);
+  --color-prettylights-syntax-constant: var(--purple);
+  --color-prettylights-syntax-string: var(--yellow);
+  --color-prettylights-syntax-variable: var(--cyan);
+  --color-prettylights-syntax-entity-tag: var(--pink);
+  --color-prettylights-syntax-markup-heading: var(--purple);
+  --color-prettylights-syntax-markup-list: var(--cyan);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--red);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--red) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--yellow) 15%, var(--bg));
+  --diagram-note-border: var(--yellow);
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body {
+    --bg: #fffbeb;
+    --bg-alt: #efeddc;
+    --fg: #1f1f1f;
+    --fg-dim: #635d45;
+    --comment: #6c664b;
+    --border: #cfcfde;
+    --cyan: #036a96;
+    --green: #14710a;
+    --orange: #a34d14;
+    --pink: #a3144d;
+    --purple: #644ac9;
+    --red: #cb3a2a;
+    --yellow: #846e15;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body {
+    --bg: #282a36;
+    --bg-alt: #21222c;
+    --fg: #f8f8f2;
+    --fg-dim: #a7abbe;
+    --comment: #6272a4;
+    --border: #44475a;
+    --cyan: #8be9fd;
+    --green: #50fa7b;
+    --orange: #ffb86c;
+    --pink: #ff79c6;
+    --purple: #bd93f9;
+    --red: #ff5555;
+    --yellow: #f1fa8c;
+  }
+}

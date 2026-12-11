@@ -1,0 +1,76 @@
+/* Gruvbox, by Pavel Pertsev (github.com/morhetz/gruvbox): faded colors on light, bright on dark. */
+
+.markdown-body {
+  --gray: #928374;
+
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--yellow) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--red) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--blue);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--yellow);
+  --fgColor-danger: var(--red);
+  --fgColor-done: var(--purple);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--blue);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--yellow);
+  --borderColor-danger-emphasis: var(--red);
+  --borderColor-done-emphasis: var(--purple);
+  --color-prettylights-syntax-comment: var(--gray);
+  --color-prettylights-syntax-keyword: var(--red);
+  --color-prettylights-syntax-entity: var(--green);
+  --color-prettylights-syntax-constant: var(--purple);
+  --color-prettylights-syntax-string: var(--green);
+  --color-prettylights-syntax-variable: var(--orange);
+  --color-prettylights-syntax-entity-tag: var(--blue);
+  --color-prettylights-syntax-markup-heading: var(--green);
+  --color-prettylights-syntax-markup-list: var(--aqua);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--red);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--red) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--yellow) 15%, var(--bg));
+  --diagram-note-border: var(--yellow);
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body {
+    --bg: #fbf1c7;
+    --bg-alt: #ebdbb2;
+    --fg: #3c3836;
+    --fg-dim: #7c6f64;
+    --border: #d5c4a1;
+    --red: #9d0006;
+    --green: #79740e;
+    --yellow: #b57614;
+    --blue: #076678;
+    --purple: #8f3f71;
+    --aqua: #427b58;
+    --orange: #af3a03;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body {
+    --bg: #282828;
+    --bg-alt: #3c3836;
+    --fg: #ebdbb2;
+    --fg-dim: #a89984;
+    --border: #504945;
+    --red: #fb4934;
+    --green: #b8bb26;
+    --yellow: #fabd2f;
+    --blue: #83a598;
+    --purple: #d3869b;
+    --aqua: #8ec07c;
+    --orange: #fe8019;
+  }
+}

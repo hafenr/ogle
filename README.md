@@ -12,6 +12,7 @@
 - Reloads on save and highlights what changed
 - Find with match counts, an outline sidebar, and Open Quickly for recent files
 - Native macOS, light and dark
+- Themes: GitHub, Solarized, Dracula, Catppuccin and more, or your own CSS
 
 <p align="center">
   <img src="docs/screenshots/writing.png" alt="Ogle with Neovim on the left and the rendered preview on the right, scrolled together">
@@ -98,6 +99,12 @@ ogle README.md
 ```
 
 Or use File › Open… (⌘O), drop a file on the Dock icon, or pick Ogle from Finder's "Open With". Zoom with ⌘+ / ⌘- / ⌘0 or pinch; pinching magnifies the preview only, and never changes the editor's text size, which follows ⌘+ / ⌘- / ⌘0 alone. Links to other Markdown files open in Ogle; other links open in the default app. A diagram's Open full window button shows it on its own: scroll or drag to move around it, and pinch, ⌘-scroll or ⌘+ / ⌘- / ⌘0 to zoom; Esc closes it.
+
+## Themes
+
+Choose the preview's themes in Ogle › Settings…, one for macOS's light mode and one for its dark mode: GitHub's look, the default, or Atom One, Catppuccin, Dracula, Gruvbox, Monokai, Mustang, Nord, Rosé Pine, Sepia, Solarized or Tokyo Night. Most have a light and a dark version, and show the one for the mode; Monokai and Mustang are dark only, and have the whole window dark.
+
+To make your own, add a CSS file to `~/.config/ogle/themes` (Settings › Show Themes Folder). It shows in the list under its file name, below the built-in themes, and replaces a built-in theme of the same name; choosing it again reloads the file. A theme goes over GitHub's stylesheet, [github-markdown-css](https://github.com/sindresorhus/github-markdown-css), and sets its color variables on `.markdown-body`: copy one of the [built-in themes](Resources/web/themes) to start. Code takes the `--color-prettylights-syntax-*` colors, and diagrams the page's, with `--diagram-note-bg` and `--diagram-note-border` for their notes. A theme with one appearance says so with `:root { color-scheme: dark; }` (or `light`). Any other CSS restyles the page, as Sepia's fonts do.
 
 ## Keyboard shortcuts
 

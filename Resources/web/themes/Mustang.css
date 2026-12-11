@@ -1,0 +1,71 @@
+/* Mustang, by Henrique C. Alves (github.com/croaker/mustang-vim): dark only. The editor's colors
+   for code, and its Visual selection for diagram notes. */
+
+:root {
+  color-scheme: dark;
+}
+
+.markdown-body {
+  --bg: #202020;
+  --bg-alt: #2d2d2d;
+  --fg: #e2e2e5;
+  --fg-dim: #939395;
+  --comment: #808080;
+  --border: #444444;
+  --visual: #3c414c;
+  --cream: #faf4c6;
+  --title: #f6f3e8;
+  --white: #ffffff;
+  --green: #b1d631;
+  --orange: #ff9800;
+  --steel: #7e8aa2;
+  --steel-light: #a5aebe;
+  --red: #ff6c60;
+  --violet: #b294bb;
+
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--orange) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--red) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--steel-light);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--orange);
+  --fgColor-danger: var(--red);
+  --fgColor-done: var(--violet);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--steel-light);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--orange);
+  --borderColor-danger-emphasis: var(--red);
+  --borderColor-done-emphasis: var(--violet);
+  --color-prettylights-syntax-comment: var(--comment);
+  --color-prettylights-syntax-keyword: var(--steel);
+  --color-prettylights-syntax-entity: var(--white);
+  --color-prettylights-syntax-constant: var(--orange);
+  --color-prettylights-syntax-string: var(--green);
+  --color-prettylights-syntax-variable: var(--white);
+  --color-prettylights-syntax-entity-tag: var(--steel);
+  --color-prettylights-syntax-markup-heading: var(--title);
+  --color-prettylights-syntax-markup-list: var(--orange);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--red);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--red) 15%, transparent);
+  --diagram-note-bg: var(--visual);
+  --diagram-note-border: var(--cream);
+}
+
+.markdown-body .hljs-comment,
+.markdown-body .hljs-string {
+  font-style: italic;
+}
+
+.markdown-body .hljs-title.function_ {
+  font-weight: var(--base-text-weight-semibold);
+}

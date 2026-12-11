@@ -1,0 +1,79 @@
+/* Nord, by Arctic Ice Studio (nordtheme.com): Polar Night in dark mode; Snow Storm in light mode, with
+   the Aurora colors darkened to read on it. */
+
+.markdown-body {
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--yellow) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--red) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--frost-blue);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--yellow);
+  --fgColor-danger: var(--red);
+  --fgColor-done: var(--purple);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--frost-blue);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--yellow);
+  --borderColor-danger-emphasis: var(--red);
+  --borderColor-done-emphasis: var(--purple);
+  --color-prettylights-syntax-comment: var(--comment);
+  --color-prettylights-syntax-keyword: var(--frost-blue);
+  --color-prettylights-syntax-entity: var(--frost-cyan);
+  --color-prettylights-syntax-constant: var(--purple);
+  --color-prettylights-syntax-string: var(--green);
+  --color-prettylights-syntax-variable: var(--frost-teal);
+  --color-prettylights-syntax-entity-tag: var(--frost-blue);
+  --color-prettylights-syntax-markup-heading: var(--frost-cyan);
+  --color-prettylights-syntax-markup-list: var(--frost-cyan);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--red);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--red) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--yellow) 15%, var(--bg));
+  --diagram-note-border: var(--yellow);
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body {
+    --bg: #eceff4;
+    --bg-alt: #e5e9f0;
+    --fg: #2e3440;
+    --fg-dim: #4c566a;
+    --comment: #7b88a1;
+    --border: #d8dee9;
+    --frost-teal: #3f7a79;
+    --frost-cyan: #3b7a8c;
+    --frost-blue: #5e81ac;
+    --red: #a8434d;
+    --orange: #a9583f;
+    --yellow: #93701f;
+    --green: #5d7f45;
+    --purple: #86617f;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body {
+    --bg: #2e3440;
+    --bg-alt: #3b4252;
+    --fg: #d8dee9;
+    --fg-dim: #a3acbd;
+    --comment: #616e88;
+    --border: #434c5e;
+    --frost-teal: #8fbcbb;
+    --frost-cyan: #88c0d0;
+    --frost-blue: #81a1c1;
+    --red: #bf616a;
+    --orange: #d08770;
+    --yellow: #ebcb8b;
+    --green: #a3be8c;
+    --purple: #b48ead;
+  }
+}

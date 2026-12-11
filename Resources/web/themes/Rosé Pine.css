@@ -1,0 +1,74 @@
+/* Rosé Pine (rosepinetheme.com/palette): Dawn in light mode, the main variant in dark mode. */
+
+.markdown-body {
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--gold) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--love) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--iris);
+  --fgColor-success: var(--pine);
+  --fgColor-attention: var(--gold);
+  --fgColor-danger: var(--love);
+  --fgColor-done: var(--iris);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--iris);
+  --borderColor-success-emphasis: var(--pine);
+  --borderColor-attention-emphasis: var(--gold);
+  --borderColor-danger-emphasis: var(--love);
+  --borderColor-done-emphasis: var(--iris);
+  --color-prettylights-syntax-comment: var(--muted-text);
+  --color-prettylights-syntax-keyword: var(--pine);
+  --color-prettylights-syntax-entity: var(--rose);
+  --color-prettylights-syntax-constant: var(--iris);
+  --color-prettylights-syntax-string: var(--gold);
+  --color-prettylights-syntax-variable: var(--love);
+  --color-prettylights-syntax-entity-tag: var(--foam);
+  --color-prettylights-syntax-markup-heading: var(--iris);
+  --color-prettylights-syntax-markup-list: var(--rose);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--pine);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--pine) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--love);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--love) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--gold) 15%, var(--bg));
+  --diagram-note-border: var(--gold);
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body {
+    --bg: #faf4ed;
+    --bg-alt: #f2e9e1;
+    --fg: #575279;
+    --fg-dim: #797593;
+    --muted-text: #9893a5;
+    --border: #dfdad9;
+    --love: #b4637a;
+    --gold: #ea9d34;
+    --rose: #d7827e;
+    --pine: #286983;
+    --foam: #56949f;
+    --iris: #907aa9;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body {
+    --bg: #191724;
+    --bg-alt: #1f1d2e;
+    --fg: #e0def4;
+    --fg-dim: #908caa;
+    --muted-text: #6e6a86;
+    --border: #403d52;
+    --love: #eb6f92;
+    --gold: #f6c177;
+    --rose: #ebbcba;
+    --pine: #31748f;
+    --foam: #9ccfd8;
+    --iris: #c4a7e7;
+  }
+}

@@ -47,6 +47,9 @@ final class PreviewViewController: NSViewController, WKNavigationDelegate, WKScr
     /// Called with the current section as the status bar shows it: "Download · 3 of 9".
     var onSectionTextChange: ((String?) -> Void)?
     var onFindBarChange: ((Bool) -> Void)?
+    /// Called with the appearance the theme has, if it has only one, and the page's background,
+    /// once a theme applies, and whenever the appearance changes.
+    var onThemeChange: ((NSAppearance?, NSColor) -> Void)?
     /// Called with a file picked on the start page and whether to show the editor too.
     var onOpenRecent: ((URL, Bool) -> Void)?
     var onRemoveRecent: ((URL) -> Void)?
@@ -64,6 +67,9 @@ final class PreviewViewController: NSViewController, WKNavigationDelegate, WKScr
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }
 
     var documentURL: URL? { document?.url }
+    var theme = Theme.github {
+        didSet { sendTheme() }
+    }
     /// The source line kept at the top of the view while it follows the editor.
     var sourceLine: Double? {
         didSet {
@@ -196,6 +202,17 @@ final class PreviewViewController: NSViewController, WKNavigationDelegate, WKScr
         guard isPageLoaded, document != nil else { return nil }
         let line = try await webView.callAsyncJavaScript("return ogle.sourceLineAtTop()", contentWorld: .page)
         return (line as? NSNumber)?.doubleValue
+    }
+
+    private func sendTheme() {
+        guard isPageLoaded else { return }
+        webView.callAsyncJavaScript(
+            "await ogle.setTheme(href)", arguments: ["href": theme.url?.absoluteString ?? NSNull()], in: nil, in: .page
+        ) { [weak self, theme] result in
+            guard case .failure(let error) = result else { return }
+            NSLog("ogle: applying the theme %@ failed: %@", theme.name, String(describing: error))
+            MainActor.assumeIsolated { _ = self?.presentError(Theme.LoadFailure(theme: theme)) }
+        }
     }
 
     private func sendRecentFiles() {
@@ -353,6 +370,17 @@ final class PreviewViewController: NSViewController, WKNavigationDelegate, WKScr
             findBar.setResult(index: index, count: count)
         case "escape":
             hideFindBar()
+        case "theme":
+            guard let background = body["background"] as? [NSNumber], background.count == 3 else { return }
+            let appearance: NSAppearance? = switch body["appearance"] as? String {
+            case "dark": NSAppearance(named: .darkAqua)
+            case "light": NSAppearance(named: .aqua)
+            default: nil
+            }
+            let color = NSColor(
+                srgbRed: CGFloat(background[0].doubleValue) / 255, green: CGFloat(background[1].doubleValue) / 255,
+                blue: CGFloat(background[2].doubleValue) / 255, alpha: 1)
+            onThemeChange?(appearance, color)
         case "lightbox":
             showsLightbox = body["open"] as? Bool ?? false
         case "openRecent":
@@ -392,6 +420,7 @@ final class PreviewViewController: NSViewController, WKNavigationDelegate, WKScr
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         guard !isPageLoaded else { return }
         isPageLoaded = true
+        sendTheme()
         sendRecentFiles()
         if let unsavedChangesShortcut {
             webView.callAsyncJavaScript(

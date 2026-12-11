@@ -13,7 +13,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        windowController.lightTheme = savedTheme(SettingsWindowController.lightThemeKey)
+        windowController.darkTheme = savedTheme(SettingsWindowController.darkThemeKey)
         windowController.showWindow(nil)
+    }
+
+    /// The theme chosen in Settings, saved under `key`, or GitHub's look after an alert saying
+    /// why it can't be had.
+    private func savedTheme(_ key: String) -> Theme {
+        do {
+            return try Theme.named(UserDefaults.standard.string(forKey: key), resources: windowController.resources)
+        } catch {
+            NSApp.presentError(error)
+            return .github
+        }
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {

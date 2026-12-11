@@ -8,6 +8,11 @@ final class StatusBarView: NSView {
     private let sectionLabel = NSTextField(labelWithString: "")
     private let zoomGroup = ZoomGroup()
 
+    /// The page's background, which the bar shares.
+    var background = Palette.pageBackground {
+        didSet { updateColors() }
+    }
+
     var onZoom: ((Zoom.Step) -> Void)? {
         get { zoomGroup.onZoom }
         set { zoomGroup.onZoom = newValue }
@@ -83,7 +88,7 @@ final class StatusBarView: NSView {
     }
 
     private func updateColors() {
-        layer?.backgroundColor = resolvedCGColor(Palette.pageBackground)
+        layer?.backgroundColor = resolvedCGColor(background)
     }
 }
 

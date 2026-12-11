@@ -1,0 +1,61 @@
+/* Monokai, by Wimer Hazenberg (monokai.nl): dark only. */
+
+:root {
+  color-scheme: dark;
+}
+
+.markdown-body {
+  --bg: #272822;
+  --bg-alt: #1e1f1c;
+  --fg: #f8f8f2;
+  --fg-dim: #a59f85;
+  --comment: #75715e;
+  --border: #49483e;
+  --pink: #f92672;
+  --orange: #fd971f;
+  --yellow: #e6db74;
+  --green: #a6e22e;
+  --blue: #66d9ef;
+  --purple: #ae81ff;
+
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--orange) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--pink) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--blue);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--orange);
+  --fgColor-danger: var(--pink);
+  --fgColor-done: var(--purple);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--blue);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--orange);
+  --borderColor-danger-emphasis: var(--pink);
+  --borderColor-done-emphasis: var(--purple);
+  --color-prettylights-syntax-comment: var(--comment);
+  --color-prettylights-syntax-keyword: var(--pink);
+  --color-prettylights-syntax-entity: var(--green);
+  --color-prettylights-syntax-constant: var(--purple);
+  --color-prettylights-syntax-string: var(--yellow);
+  --color-prettylights-syntax-variable: var(--blue);
+  --color-prettylights-syntax-entity-tag: var(--pink);
+  --color-prettylights-syntax-markup-heading: var(--green);
+  --color-prettylights-syntax-markup-list: var(--orange);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--pink);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--pink) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--yellow) 15%, var(--bg));
+  --diagram-note-border: var(--yellow);
+}
+
+.markdown-body .hljs-built_in {
+  font-style: italic;
+}

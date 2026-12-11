@@ -44,15 +44,15 @@ cp Resources/AppIcon.icns Resources/ogle.lua "$app/Contents/Resources/"
 mkdir -p "$app/Contents/Resources/neovim/share"
 cp -R "$nvim/bin" "$nvim/lib" "$app/Contents/Resources/neovim/"
 cp -R "$nvim/share/nvim" "$app/Contents/Resources/neovim/share/"
-cp Resources/web/* "$web/"
+cp -R Resources/web/. "$web/"
 cp node_modules/mermaid/dist/mermaid.min.js \
    node_modules/dompurify/dist/purify.min.js \
    node_modules/diff/dist/diff.min.js \
    node_modules/@highlightjs/cdn-assets/highlight.min.js \
    node_modules/github-markdown-css/github-markdown.css \
    "$web/vendor/"
-cp node_modules/@highlightjs/cdn-assets/styles/github.min.css "$web/vendor/highlight-github.css"
-cp node_modules/@highlightjs/cdn-assets/styles/github-dark.min.css "$web/vendor/highlight-github-dark.css"
+# Readable by every account, whatever modes the files have in the working tree.
+chmod -R a+rX "$app"
 
 # Signed ad hoc by default. With SIGN_IDENTITY set (for example "Developer ID Application"),
 # signed for distribution: Neovim's parsers and binary, then Sparkle's helpers and framework,

@@ -1,0 +1,76 @@
+/* Atom One, from GitHub's Atom editor (github.com/atom/atom): One Light and One Dark. */
+
+.markdown-body {
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--yellow) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--red) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--blue);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--yellow);
+  --fgColor-danger: var(--red);
+  --fgColor-done: var(--purple);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--blue);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--yellow);
+  --borderColor-danger-emphasis: var(--red);
+  --borderColor-done-emphasis: var(--purple);
+  --color-prettylights-syntax-comment: var(--comment);
+  --color-prettylights-syntax-keyword: var(--purple);
+  --color-prettylights-syntax-entity: var(--blue);
+  --color-prettylights-syntax-constant: var(--orange);
+  --color-prettylights-syntax-string: var(--green);
+  --color-prettylights-syntax-variable: var(--cyan);
+  --color-prettylights-syntax-entity-tag: var(--red);
+  --color-prettylights-syntax-markup-heading: var(--red);
+  --color-prettylights-syntax-markup-list: var(--red);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--red);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--red) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--yellow) 15%, var(--bg));
+  --diagram-note-border: var(--yellow);
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body {
+    --bg: #fafafa;
+    --bg-alt: #f0f0f1;
+    --fg: #383a42;
+    --fg-dim: #696c77;
+    --comment: #a0a1a7;
+    --border: #dbdbdc;
+    --red: #e45649;
+    --orange: #986801;
+    --yellow: #c18401;
+    --green: #50a14f;
+    --cyan: #0184bc;
+    --blue: #4078f2;
+    --purple: #a626a4;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body {
+    --bg: #282c34;
+    --bg-alt: #21252b;
+    --fg: #abb2bf;
+    --fg-dim: #828997;
+    --comment: #5c6370;
+    --border: #3e4451;
+    --red: #e06c75;
+    --orange: #d19a66;
+    --yellow: #e5c07b;
+    --green: #98c379;
+    --cyan: #56b6c2;
+    --blue: #61afef;
+    --purple: #c678dd;
+  }
+}

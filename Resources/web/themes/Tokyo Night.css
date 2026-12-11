@@ -1,0 +1,77 @@
+/* Tokyo Night, by enkia, as Folke Lemaitre's Neovim port has it (github.com/folke/tokyonight.nvim):
+   Day in light mode, Night in dark mode. */
+
+.markdown-body {
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--yellow) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--red) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--blue);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--yellow);
+  --fgColor-danger: var(--red);
+  --fgColor-done: var(--magenta);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--blue);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--yellow);
+  --borderColor-danger-emphasis: var(--red);
+  --borderColor-done-emphasis: var(--magenta);
+  --color-prettylights-syntax-comment: var(--comment);
+  --color-prettylights-syntax-keyword: var(--magenta);
+  --color-prettylights-syntax-entity: var(--blue);
+  --color-prettylights-syntax-constant: var(--orange);
+  --color-prettylights-syntax-string: var(--green);
+  --color-prettylights-syntax-variable: var(--cyan);
+  --color-prettylights-syntax-entity-tag: var(--red);
+  --color-prettylights-syntax-markup-heading: var(--blue);
+  --color-prettylights-syntax-markup-list: var(--orange);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--red);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--red) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--yellow) 15%, var(--bg));
+  --diagram-note-border: var(--yellow);
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body {
+    --bg: #e1e2e7;
+    --bg-alt: #d0d5e3;
+    --fg: #3760bf;
+    --fg-dim: #6172b0;
+    --comment: #848cb5;
+    --border: #c4c8da;
+    --red: #f52a65;
+    --orange: #b15c00;
+    --yellow: #8c6c3e;
+    --green: #587539;
+    --cyan: #007197;
+    --blue: #2e7de9;
+    --magenta: #9854f1;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body {
+    --bg: #1a1b26;
+    --bg-alt: #16161e;
+    --fg: #c0caf5;
+    --fg-dim: #a9b1d6;
+    --comment: #565f89;
+    --border: #292e42;
+    --red: #f7768e;
+    --orange: #ff9e64;
+    --yellow: #e0af68;
+    --green: #9ece6a;
+    --cyan: #7dcfff;
+    --blue: #7aa2f7;
+    --magenta: #bb9af7;
+  }
+}

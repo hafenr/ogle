@@ -1,0 +1,71 @@
+/* Solarized, by Ethan Schoonover (ethanschoonover.com/solarized): light and dark. */
+
+.markdown-body {
+  --yellow: #b58900;
+  --orange: #cb4b16;
+  --red: #dc322f;
+  --magenta: #d33682;
+  --violet: #6c71c4;
+  --blue: #268bd2;
+  --cyan: #2aa198;
+  --green: #859900;
+
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--yellow) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--red) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--blue);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--yellow);
+  --fgColor-danger: var(--red);
+  --fgColor-done: var(--violet);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--blue);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--yellow);
+  --borderColor-danger-emphasis: var(--red);
+  --borderColor-done-emphasis: var(--violet);
+  --color-prettylights-syntax-comment: var(--comment);
+  --color-prettylights-syntax-keyword: var(--green);
+  --color-prettylights-syntax-entity: var(--blue);
+  --color-prettylights-syntax-constant: var(--magenta);
+  --color-prettylights-syntax-string: var(--cyan);
+  --color-prettylights-syntax-variable: var(--yellow);
+  --color-prettylights-syntax-entity-tag: var(--blue);
+  --color-prettylights-syntax-markup-heading: var(--orange);
+  --color-prettylights-syntax-markup-list: var(--orange);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--red);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--red) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--yellow) 15%, var(--bg));
+  --diagram-note-border: var(--yellow);
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body {
+    --bg: #fdf6e3;
+    --bg-alt: #eee8d5;
+    --fg: #657b83;
+    --fg-dim: #839496;
+    --comment: #93a1a1;
+    --border: #e3dcc6;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body {
+    --bg: #002b36;
+    --bg-alt: #073642;
+    --fg: #839496;
+    --fg-dim: #657b83;
+    --comment: #586e75;
+    --border: #0d4654;
+  }
+}

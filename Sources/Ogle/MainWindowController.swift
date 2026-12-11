@@ -23,6 +23,17 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
     /// The width of the editor when last shown.
     private var editorWidth: CGFloat?
     let preview: PreviewViewController
+    /// The app's Resources folder, with the page and its themes.
+    let resources: URL
+    /// The preview's theme while macOS is in light mode, and in dark mode. Setting the one
+    /// shown, even to the same theme, loads it again.
+    var lightTheme = Theme.github {
+        didSet { if !isSystemDark { preview.theme = lightTheme } }
+    }
+    var darkTheme = Theme.github {
+        didSet { if isSystemDark { preview.theme = darkTheme } }
+    }
+    private var appearanceObservation: NSKeyValueObservation?
     /// Whether the editor and the preview scroll together and share a zoom level. While
     /// unlinked, zooming applies to whichever has focus.
     private(set) var linked = true
@@ -46,6 +57,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
     /// `resources` is the app's Resources folder, and `editorEnvironment` replaces variables of
     /// Neovim's environment: tests pass a built app's and a HOME of their own.
     init(resources: URL = Bundle.main.resourceURL!, editorEnvironment: [String: String] = [:]) {
+        self.resources = resources
         preview = PreviewViewController(resources: resources)
         editor = EditorViewController(resources: resources, environment: editorEnvironment)
         sidebar = SidebarViewController(recents: recents)
@@ -118,6 +130,28 @@ final class MainWindowController: NSWindowController, NSWindowDelegate, NSToolba
         recents.observe { [weak self] in self?.sendRecentFiles() }
         sendRecentFiles()
         preview.onFindBarChange = { [weak self] shown in self?.findButton?.state = shown ? .on : .off }
+        preview.onThemeChange = { [weak self] appearance, background in
+            guard let self, let window = self.window else { return }
+            // A theme with one appearance has the whole window in it, so that the toolbar
+            // over the page and the editor beside it match.
+            if window.appearance?.name != appearance?.name { window.appearance = appearance }
+            statusBar.background = background
+        }
+        // The app's appearance is the system's: a theme with one appearance changes the
+        // window's only.
+        appearanceObservation = NSApplication.shared.observe(\.effectiveAppearance) { [weak self] _, _ in
+            MainActor.assumeIsolated { self?.updateTheme() }
+        }
+    }
+
+    private var isSystemDark: Bool {
+        NSApplication.shared.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+    }
+
+    /// Shows the light or the dark theme, as macOS is in light or dark mode.
+    private func updateTheme() {
+        let theme = isSystemDark ? darkTheme : lightTheme
+        if preview.theme != theme { preview.theme = theme }
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not supported") }

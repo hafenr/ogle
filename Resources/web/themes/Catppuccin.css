@@ -1,0 +1,76 @@
+/* Catppuccin (catppuccin.com/palette): Latte in light mode, Mocha in dark mode. */
+
+.markdown-body {
+  --bgColor-default: var(--bg);
+  --bgColor-muted: var(--bg-alt);
+  --bgColor-neutral-muted: color-mix(in srgb, var(--fg-dim) 20%, transparent);
+  --bgColor-attention-muted: color-mix(in srgb, var(--yellow) 25%, transparent);
+  --bgColor-danger-muted: color-mix(in srgb, var(--red) 12%, transparent);
+  --fgColor-default: var(--fg);
+  --fgColor-muted: var(--fg-dim);
+  --fgColor-accent: var(--blue);
+  --fgColor-success: var(--green);
+  --fgColor-attention: var(--yellow);
+  --fgColor-danger: var(--red);
+  --fgColor-done: var(--mauve);
+  --borderColor-default: var(--border);
+  --borderColor-muted: var(--border);
+  --borderColor-accent-emphasis: var(--blue);
+  --borderColor-success-emphasis: var(--green);
+  --borderColor-attention-emphasis: var(--yellow);
+  --borderColor-danger-emphasis: var(--red);
+  --borderColor-done-emphasis: var(--mauve);
+  --color-prettylights-syntax-comment: var(--overlay2);
+  --color-prettylights-syntax-keyword: var(--mauve);
+  --color-prettylights-syntax-entity: var(--blue);
+  --color-prettylights-syntax-constant: var(--peach);
+  --color-prettylights-syntax-string: var(--green);
+  --color-prettylights-syntax-variable: var(--red);
+  --color-prettylights-syntax-entity-tag: var(--blue);
+  --color-prettylights-syntax-markup-heading: var(--red);
+  --color-prettylights-syntax-markup-list: var(--teal);
+  --color-prettylights-syntax-markup-bold: var(--fg);
+  --color-prettylights-syntax-markup-italic: var(--fg);
+  --color-prettylights-syntax-markup-inserted-text: var(--green);
+  --color-prettylights-syntax-markup-inserted-bg: color-mix(in srgb, var(--green) 15%, transparent);
+  --color-prettylights-syntax-markup-deleted-text: var(--red);
+  --color-prettylights-syntax-markup-deleted-bg: color-mix(in srgb, var(--red) 15%, transparent);
+  --diagram-note-bg: color-mix(in srgb, var(--yellow) 15%, var(--bg));
+  --diagram-note-border: var(--yellow);
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body {
+    --bg: #eff1f5;
+    --bg-alt: #e6e9ef;
+    --fg: #4c4f69;
+    --fg-dim: #6c6f85;
+    --overlay2: #7c7f93;
+    --border: #ccd0da;
+    --red: #d20f39;
+    --peach: #fe640b;
+    --yellow: #df8e1d;
+    --green: #40a02b;
+    --teal: #179299;
+    --blue: #1e66f5;
+    --mauve: #8839ef;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-body {
+    --bg: #1e1e2e;
+    --bg-alt: #181825;
+    --fg: #cdd6f4;
+    --fg-dim: #a6adc8;
+    --overlay2: #9399b2;
+    --border: #313244;
+    --red: #f38ba8;
+    --peach: #fab387;
+    --yellow: #f9e2af;
+    --green: #a6e3a1;
+    --teal: #94e2d5;
+    --blue: #89b4fa;
+    --mauve: #cba6f7;
+  }
+}
